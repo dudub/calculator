@@ -114,6 +114,14 @@ describe('Calculator', () => {
     expect(result()).toBe('78933332544')
     expect(resultLine()).toHaveClass('display__result--small')
 
+    await click('C10000000000+1')
+    expect(result()).toBe('10000000001')
+    expect(resultLine()).toHaveClass('display__result--small')
+
+    await click('=')
+    expect(result()).toBe('10000000001')
+    expect(resultLine()).toHaveClass('display__result--small')
+
     await click('C1/3=')
     expect(result()).toBe('0.333333333333')
     expect(resultLine()).toHaveClass('display__result--xsmall')
