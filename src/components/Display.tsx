@@ -1,9 +1,10 @@
 import { useLayoutEffect, useRef } from 'react'
 import type { DisplayModel } from '../logic/selectors'
 
+// The font sizes in styles.css are chosen so these lengths always fit the display width.
 function resultSizeClass(result: string): string {
-  if (result.length > 16) return 'display__result--xsmall'
-  if (result.length > 11) return 'display__result--small'
+  if (result.length > 12) return 'display__result--xsmall'
+  if (result.length > 9) return 'display__result--small'
   return ''
 }
 

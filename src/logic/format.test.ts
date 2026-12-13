@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatExpression, formatNumberText, formatResult, operatorSymbol } from './format'
+import { MAX_RESULT_LENGTH, fitNumberText, formatExpression, formatNumberText, formatResult, operatorSymbol } from './format'
 
 describe('formatResult', () => {
   it('hides floating point noise by rounding to 12 significant digits', () => {
@@ -83,5 +83,29 @@ describe('formatExpression', () => {
 
   it('returns an empty string for no tokens', () => {
     expect(formatExpression([])).toBe('')
+  })
+})
+
+describe('fitNumberText', () => {
+  it('keeps text that already fits', () => {
+    expect(fitNumberText('78933332544')).toBe('78933332544')
+    expect(fitNumberText('1234567890123456')).toBe('1234567890123456')
+  })
+
+  it('switches long numbers to scientific notation with fewer digits', () => {
+    expect(fitNumberText('-0.000123456789012')).toBe('-1.2345678901e-4')
+    expect(fitNumberText('-123456789012.345')).toBe('-1.23456789e+11')
+  })
+
+  it('keeps shortening until it fits the limit', () => {
+    expect(fitNumberText('-1.23456789012e+300')).toBe('-1.23456789e+300')
+    expect(fitNumberText('123456789', 5)).toBe('1e+8')
+  })
+
+  it('never returns more than the limit for any formatted result', () => {
+    const values = [-0.000123456789012, -987654321.123456, 1 / 3, -1 / 7e-5, -1.7976931348623157e308, -5e-324]
+    for (const value of values) {
+      expect(fitNumberText(formatResult(value)).length).toBeLessThanOrEqual(MAX_RESULT_LENGTH)
+    }
   })
 })

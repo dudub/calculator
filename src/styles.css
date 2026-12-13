@@ -30,8 +30,8 @@ body {
 }
 
 .calculator {
-  width: 340px;
-  max-width: 100%;
+  /* Fixed width; on narrow phones it shrinks to the screen minus the body padding. */
+  width: min(340px, calc(100vw - 32px));
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 20px;
@@ -48,6 +48,7 @@ body {
   gap: 6px;
   text-align: right;
   overflow: hidden;
+  container-type: inline-size;
 }
 
 .display__expression,
@@ -66,8 +67,11 @@ body {
 
 .display__result {
   min-height: 1.2em;
-  font-size: 3rem;
+  /* Sizes use the display width (cqi). A digit is at most ~0.65em wide, so 9, 12 and 16
+     characters always fit at the normal, small and xsmall sizes. */
+  font-size: 16cqi;
   font-weight: 300;
+  font-variant-numeric: tabular-nums;
   line-height: 1.2;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -82,11 +86,11 @@ body {
 }
 
 .display__result--small {
-  font-size: 2rem;
+  font-size: 12cqi;
 }
 
 .display__result--xsmall {
-  font-size: 1.6rem;
+  font-size: 9cqi;
 }
 
 .keypad {

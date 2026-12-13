@@ -1,5 +1,5 @@
 import { evaluate } from './evaluate'
-import { formatExpression, formatNumberText, formatResult } from './format'
+import { fitNumberText, formatExpression, formatNumberText, formatResult } from './format'
 import type { State } from './types'
 
 export type ResultKind = 'empty' | 'preview' | 'result' | 'error'
@@ -30,7 +30,7 @@ export function selectDisplay(state: State): DisplayModel {
   if (state.mode === 'result') {
     return {
       expression: `${formatExpression(state.lastExpression)} =`,
-      result: formatNumberText(state.tokens[0].value),
+      result: formatNumberText(fitNumberText(state.tokens[0].value)),
       resultKind: 'result',
     }
   }
@@ -39,7 +39,7 @@ export function selectDisplay(state: State): DisplayModel {
   const preview = selectPreview(state)
   return {
     expression: formatExpression(state.tokens),
-    result: formatNumberText(preview),
+    result: formatNumberText(fitNumberText(preview)),
     resultKind: preview ? 'preview' : 'empty',
   }
 }
