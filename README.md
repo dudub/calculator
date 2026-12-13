@@ -1,5 +1,7 @@
 # Calculator
 
+[![CI and deploy](https://github.com/dudub/calculator/actions/workflows/ci.yml/badge.svg)](https://github.com/dudub/calculator/actions/workflows/ci.yml)
+
 A simple, clear calculator built with React and TypeScript. It supports addition, subtraction, multiplication and division with standard math order, and shows a live result while you type.
 
 **Live demo:** https://dudub.github.io/calculator/
