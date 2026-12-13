@@ -101,27 +101,36 @@ describe('Calculator', () => {
     expect(result()).toBe('0')
   })
 
-  it('shrinks the result font for long results', async () => {
+  it('picks a font size so the result always fits', async () => {
     const { click, result } = setup()
-    await click('1/3=')
+    const resultLine = () => screen.getByTestId('result')
+
+    await click('123456789+0')
+    expect(result()).toBe('123456789')
+    expect(resultLine()).not.toHaveClass('display__result--small')
+    expect(resultLine()).not.toHaveClass('display__result--xsmall')
+
+    await click('C888*88888888')
+    expect(result()).toBe('78933332544')
+    expect(resultLine()).toHaveClass('display__result--small')
+
+    await click('C1/3=')
     expect(result()).toBe('0.333333333333')
-    expect(screen.getByTestId('result')).toHaveClass('display__result--small')
-    await click('C99999999*99999999=')
-    expect(result()).toBe('9.9999998e+15')
-    expect(screen.getByTestId('result')).toHaveClass('display__result--small')
-    await click('C' + '9'.repeat(15) + '*' + '9'.repeat(15) + '±=')
-    expect(result()).toBe('−1e+30')
-    expect(screen.getByTestId('result')).not.toHaveClass('display__result--small')
-    await click('C1/7±=')
-    expect(result()).toBe('−0.142857142857')
-    expect(screen.getByTestId('result')).toHaveClass('display__result--small')
+    expect(resultLine()).toHaveClass('display__result--xsmall')
   })
 
-  it('uses the extra small font for very long results', async () => {
+  it('shows results that are too long in short scientific notation', async () => {
     const { click, result } = setup()
     await click('1/3±*.0001=')
-    expect(result()).toBe('−0.0000333333333333')
+    expect(result()).toBe('−3.3333333333e-5')
     expect(screen.getByTestId('result')).toHaveClass('display__result--xsmall')
+  })
+
+  it('continues from the stored result, not the shortened text on screen', async () => {
+    const { click, result } = setup()
+    await click('1/3±*.0001=*30000=')
+    // The stored result has 12 significant digits; the shortened text "−3.3333333333e-5" has 11.
+    expect(result()).toBe('−0.999999999999')
   })
 
   describe('keyboard', () => {

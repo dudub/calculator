@@ -62,7 +62,7 @@ The live preview is shown only when the expression ends with a number and contai
 
 Negative numbers after an operator are shown in brackets: `3 × (−7)`. A negative first number is shown without brackets: `−7 + 3`.
 
-If the expression is too long, the expression line scrolls horizontally. The result line font shrinks to fit long results.
+If the expression is too long, the expression line scrolls horizontally. The result line never cuts a number off: up to 9 characters use the normal size, up to 12 a smaller size, and up to 16 the smallest size. Font sizes are relative to the display width, so this also holds on narrow phones.
 
 ## 4. Behavior Rules
 
@@ -118,6 +118,7 @@ These rules are the specification. Each rule has matching tests.
 2. The displayed result is rounded to 12 significant digits, so `0.1 + 0.2` shows `0.3`.
 3. Results with an absolute value of 1e12 or more, or smaller than 0.000001 (but not zero), are shown in scientific notation, for example `1.23456789e+15`.
 4. `−0` is shown as `0`.
+5. A result longer than 16 characters is shown in shorter scientific notation with fewer digits so it fits, for example `−0.0000333333333333` shows as `−3.3333333333e-5`. Only the display is shortened: the next calculation uses the full stored result.
 
 ## 5. Keyboard Support
 
