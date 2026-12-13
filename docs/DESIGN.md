@@ -31,7 +31,7 @@ Build a simple, clear calculator as a React web app that supports the four basic
 
 ### Layout
 
-A single centered card, about 360px wide, that also works on mobile screens. Light theme only, plain CSS, no UI library.
+A single centered card with a fixed width of 340px (it shrinks only on screens narrower than that), so its size never changes with the content. Light theme only, plain CSS, no UI library.
 
 ```
 ┌─────────────────────────┐
@@ -46,7 +46,7 @@ A single centered card, about 360px wide, that also works on mobile screens. Lig
 └───────────┴─────┴───────┘
 ```
 
-Operators use an accent color and `=` is highlighted. Text in the display is right aligned.
+Style: "minimal grid" (chosen from three options). Keys are square white tiles separated by thin lines, operators are blue, and `=` is a solid blue tile. Text in the display is right aligned.
 
 ### Display behavior
 
