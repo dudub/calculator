@@ -58,16 +58,43 @@ The full specification, with every behavior rule and the reasons behind the main
 
 ## Testing
 
+129 tests, with 100% line coverage.
+
 - **Unit tests** (Vitest) cover the evaluator, formatting, every reducer rule from the design doc, and the display selectors. Reducer tests are written as key sequences, for example `'2+3*4='` gives `14`.
 - **Component tests** (React Testing Library) click buttons and press keys, and check what the user sees.
 - Coverage must stay at 90% or more for lines, branches, functions and statements, or the test run fails.
 
-## CI and deployment
+Tests sit next to the code they test (`*.test.ts` / `*.test.tsx`).
 
-GitHub Actions runs lint, type check, tests with coverage, and the build on every push and pull request. Pushes to `main` that pass all checks are deployed to GitHub Pages.
+## Deployment
 
-## Project history
+The app is deployed to GitHub Pages by GitHub Actions (`.github/workflows/ci.yml`):
+
+1. Every push and pull request runs lint, type check, tests with coverage, and the build.
+2. On a push to `main`, if all checks pass, the `dist` folder is published to GitHub Pages.
+
+To deploy your own copy:
+
+1. Push the code to a GitHub repository.
+2. In the repository, go to **Settings → Pages** and set **Source** to **GitHub Actions**.
+3. If the repository is not named `calculator`, change `base` in `vite.config.ts` to `'/<your-repo-name>/'`.
+4. Push to `main`. The site appears at `https://<your-user>.github.io/<your-repo-name>/`.
+
+To host it anywhere else, run `npm run build` and serve the `dist` folder as static files (set `base` in `vite.config.ts` to match the path you serve it from).
+
+## How AI was used
+
+The whole project was built together with Claude (Anthropic), working in a Claude project connected to this GitHub repository. The full conversation is in [TRANSCRIPT.md](TRANSCRIPT.md).
+
+1. **Requirements interview.** I gave Claude the assignment and asked it to interview me before writing anything. It asked 16 questions one at a time, each with a recommendation (evaluation order, `=` and live preview, division by zero, precision, input rules, negative numbers, clear and backspace, keyboard, long numbers, TypeScript, testing depth, hosting, docs, layout). I made the decisions; some of them differ from its suggestions (for example the `±` button instead of a special `−` rule, and no Playwright tests).
+2. **Design doc.** Claude wrote [docs/DESIGN.md](docs/DESIGN.md) from my answers. Section 4 lists every behavior rule and is the spec the tests follow.
+3. **Task planning.** Claude split the design into 12 [GitHub issues](https://github.com/dudub/calculator/issues).
+4. **Implementation.** Claude wrote the code and tests, one commit per issue group, ran lint, type check, tests and build, and checked the result in a headless browser. Every change came as a pull request that I reviewed and merged myself.
+5. **Iterations from my feedback.** After the first version was live I asked for a better UI. Claude rendered three design options and I chose one. I then found a bug where long results were cut off with "…"; Claude fixed it and added my exact case as a test.
+6. **Deployment problem.** The first GitHub Pages deploy failed on GitHub's side. Claude read the logs, found the cause and got it working with a new commit.
+
+## Project files
 
 - [docs/DESIGN.md](docs/DESIGN.md): the design document written before coding.
-- [docs/transcripts/](docs/transcripts/): transcripts of the conversations with Claude used to plan and build this project.
-- [Issues](https://github.com/dudub/calculator/issues): the tasks the work was split into.
+- [TRANSCRIPT.md](TRANSCRIPT.md): the full conversation with Claude, from the first prompt to the submission.
+- [Issues](https://github.com/dudub/calculator/issues) and [pull requests](https://github.com/dudub/calculator/pulls?q=is%3Apr): the tasks and the changes.

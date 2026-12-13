@@ -269,7 +269,7 @@ Tools: Vitest, React Testing Library, `@testing-library/user-event`, V8 coverage
 
 1. **README.md**: live link, screenshot, features, how to install, run, test and build, a short "how it works" section, and links to this design doc and the transcripts.
 2. **docs/DESIGN.md**: this document. Section 4 is the specification that the tests follow.
-3. **docs/transcripts/**: Markdown transcripts of all Claude threads in this project, one file per thread, as required by the assignment. They are refreshed at the end of the work so they include the implementation threads too.
+3. **TRANSCRIPT.md**: one text file with the full conversation with Claude (all prompts and feedback, from start to finish), as required by the assignment.
 
 ## 10. Decisions and Trade-offs
 
@@ -293,7 +293,7 @@ Tools: Vitest, React Testing Library, `@testing-library/user-event`, V8 coverage
 5. Add keyboard support and the button flash.
 6. Style the UI.
 7. Add CI and GitHub Pages deployment.
-8. Write the README, add a screenshot, export transcripts.
+8. Write the README, add a screenshot, export the transcript.
 
 ## 12. Open Questions
 
