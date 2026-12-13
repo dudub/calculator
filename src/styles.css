@@ -1,21 +1,20 @@
 :root {
-  --bg: #eef1f5;
+  --page: #f4f5f7;
   --card: #ffffff;
+  --line: #e3e6ea;
   --text: #1c2430;
   --muted: #5b6675;
-  --key: #f3f5f8;
-  --key-hover: #e6eaf0;
-  --function: #dde3ea;
-  --accent: #e8710a;
-  --accent-soft: #fdebd9;
-  --equals: #1f6feb;
-  --equals-hover: #1858c4;
+  --key: #ffffff;
+  --key-hover: #f6f7f9;
+  --function: #fafbfc;
+  --accent: #1f6feb;
+  --accent-soft: #f0f5ff;
+  --accent-hover: #1858c4;
   --error: #c62828;
-  --radius: 14px;
 
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color: var(--text);
-  background: var(--bg);
+  background: var(--page);
 }
 
 * {
@@ -31,46 +30,51 @@ body {
 }
 
 .calculator {
-  width: 100%;
-  max-width: 360px;
+  width: 340px;
+  max-width: 100%;
   background: var(--card);
-  border-radius: 24px;
-  padding: 20px;
-  box-shadow: 0 12px 40px rgb(28 36 48 / 12%);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgb(20 30 50 / 10%);
 }
 
 .display {
-  padding: 8px 8px 16px;
-  text-align: right;
-  min-height: 112px;
+  min-height: 130px;
+  padding: 28px 22px 18px;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   gap: 6px;
+  text-align: right;
+  overflow: hidden;
+}
+
+.display__expression,
+.display__result {
+  min-width: 0;
+  white-space: nowrap;
 }
 
 .display__expression {
   min-height: 1.5em;
   font-size: 1.15rem;
   color: var(--muted);
-  white-space: nowrap;
   overflow-x: auto;
   scrollbar-width: thin;
 }
 
 .display__result {
   min-height: 1.2em;
-  font-size: 2.75rem;
-  font-weight: 600;
+  font-size: 3rem;
+  font-weight: 300;
   line-height: 1.2;
-  white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .display__result--preview {
   color: var(--muted);
-  font-weight: 400;
 }
 
 .display__result--error {
@@ -82,25 +86,27 @@ body {
 }
 
 .display__result--xsmall {
-  font-size: 1.5rem;
+  font-size: 1.6rem;
 }
 
 .keypad {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
+  gap: 1px;
+  background: var(--line);
+  border-top: 1px solid var(--line);
 }
 
 .key {
-  height: 64px;
+  aspect-ratio: 1 / 1;
   border: none;
-  border-radius: var(--radius);
-  font-size: 1.5rem;
+  border-radius: 0;
   font-family: inherit;
+  font-size: 1.4rem;
   color: var(--text);
   background: var(--key);
   cursor: pointer;
-  transition: background-color 80ms, transform 80ms;
+  transition: background-color 80ms;
 }
 
 .key:hover {
@@ -109,53 +115,44 @@ body {
 
 .key:active,
 .key--flash {
-  transform: scale(0.95);
-  filter: brightness(0.92);
+  filter: brightness(0.94);
 }
 
 .key:focus-visible {
-  outline: 3px solid var(--equals);
-  outline-offset: 2px;
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
 }
 
 .key--function {
   background: var(--function);
-}
-
-.key--function:hover {
-  background: #cfd7e1;
+  color: var(--muted);
 }
 
 .key--operator {
-  background: var(--accent-soft);
   color: var(--accent);
-  font-weight: 600;
+  font-size: 1.6rem;
+  font-weight: 500;
 }
 
 .key--operator:hover {
-  background: #fbdcbf;
+  background: var(--accent-soft);
 }
 
 .key--equals {
-  background: var(--equals);
+  background: var(--accent);
   color: #fff;
-  font-weight: 600;
+  font-size: 1.6rem;
 }
 
 .key--equals:hover {
-  background: var(--equals-hover);
+  background: var(--accent-hover);
 }
 
 .key--wide {
   grid-column: span 2;
+  aspect-ratio: auto;
 }
 
-@media (max-width: 380px) {
-  .calculator {
-    padding: 14px;
-  }
-
-  .key {
-    height: 56px;
-  }
+.key--equals:focus-visible {
+  outline-color: var(--text);
 }
