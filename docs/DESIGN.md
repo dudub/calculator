@@ -1,6 +1,6 @@
 # Calculator App: Design Document
 
-Status: Draft for review
+Status: Approved
 Author: Dudu (with Claude)
 Date: 2026-12-13
 
@@ -168,13 +168,16 @@ src/
     Calculator.tsx    holds the reducer (useReducer), wires keyboard
     Display.tsx       expression line and result line
     Keypad.tsx        the button grid
-    Key.tsx           a single button
+    keys.ts           keypad layout and keyboard mapping (data)
   hooks/
     useKeyboard.ts    maps keyboard events to actions
   App.tsx
   main.tsx
   styles.css
-tests/                (or *.test.ts next to each file)
+  test/
+    setup.ts          test setup (jest-dom matchers)
+    press.ts          helper that turns a key sequence like "2+3*4=" into actions
+*.test.ts(x) files sit next to the code they test.
 ```
 
 ### 6.3 Data model
@@ -189,7 +192,7 @@ type Token =
 type State = {
   tokens: Token[];
   mode: 'editing' | 'result' | 'error';
-  lastExpression: Token[] | null;        // shown as "2 + 3 × 4 =" after a result
+  lastExpression: Token[];               // shown as "2 + 3 × 4 =" after a result
 };
 
 type Action =
@@ -252,7 +255,7 @@ Tools: Vitest, React Testing Library, `@testing-library/user-event`, V8 coverage
 ### 7.3 Coverage and CI
 
 - Minimum coverage: 90% for lines, branches, functions and statements. The test run fails if it drops below.
-- GitHub Actions runs on every push and pull request: install, lint (ESLint), type check (`tsc --noEmit`), tests with coverage, build.
+- GitHub Actions runs on every push and pull request: install, lint (oxlint, the Vite template default), type check (`tsc --noEmit`), tests with coverage, build.
 
 ## 8. Build and Deployment
 
@@ -282,7 +285,7 @@ Tools: Vitest, React Testing Library, `@testing-library/user-event`, V8 coverage
 
 ## 11. Implementation Plan
 
-1. Set up the Vite + React + TypeScript project, ESLint, Vitest, coverage config.
+1. Set up the Vite + React + TypeScript project, oxlint, Vitest, coverage config.
 2. Write types, evaluator and formatter, with tests.
 3. Write the reducer, rule by rule, with table driven tests.
 4. Write selectors and React components, with component tests.
@@ -293,4 +296,4 @@ Tools: Vitest, React Testing Library, `@testing-library/user-event`, V8 coverage
 
 ## 12. Open Questions
 
-1. Repository name (this sets the GitHub Pages URL). Suggestion: `calculator`.
+None. The repository is `dudub/calculator` and the live page is https://dudub.github.io/calculator/.
